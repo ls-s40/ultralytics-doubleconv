@@ -1,0 +1,10 @@
+nc: 1
+
+backbone:
+  - [-1, 1, DoubleConvBackbone, [3, 1024, [256, 512, 1024]]]
+  - [0, 1, Index, [256, 0]]
+  - [0, 1, Index, [512, 1]]
+  - [0, 1, Index, [1024, 2]]
+
+head:
+  - [[1,2,3], 1, Detect, [nc]]
